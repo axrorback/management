@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Management | Axror Cloud</title>
+</head>
+<body>
+
+    <h1>Axror Cloud Management</h1>
+
+    {% if user.is_authenticated %}
+
+        <h2>Welcome, {{ user.username }}</h2>
+        <p>{{ user.email }}</p>
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <form method="post" action="{% url 'oidc_logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    {% else %}
+
+        <p>You are not authenticated.</p>
+
+        <a href="{% url 'oidc_authentication_init' %}">
+            Sign in with Authentik
+        </a>
+
+    {% endif %}
+
+</body>
+</html>
